@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saraswati Computer Education - Quality Coaching in Your City</title>
+  <meta name="description"
+    content="Saraswati Computer Education - Trusted offline coaching institute offering certificate courses, programming courses, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* ===== LIGHT MODE (default) ===== */
+    :root {
+      --bg-body: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-header: #ffffff;
+      --bg-mobile-menu: #ffffff;
+      --bg-footer: #0f172a;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --text-light: #9ca3af;
+      --border-color: #e5e7eb;
+      --border-light: #f3f4f6;
+      --blue-accent: #1d4ed8;
+      --blue-light-bg: #eff6ff;
+      --blue-light-text: #1e40af;
+      --green-light-bg: #f0fdf4;
+      --green-light-text: #166534;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+      --hero-from: #eff6ff;
+      --hero-to: #f8fafc;
+      --about-bg: #f8fafc;
+      --stat-bg: #ffffff;
+      --testimonial-bg: #f8fafc;
+      --contact-bg: #ffffff;
+      --map-border: #e5e7eb;
+      --input-bg: #f9fafb;
+      --why-check: #16a34a;
+      --avatar-bg: #dbeafe;
+      --avatar-text: #1e40af;
+    }
+
+    /* ===== DARK MODE ===== */
+    html.dark {
+      --bg-body: #0f172a;
+      --bg-alt: #1e293b;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --bg-header: #1e293b;
+      --bg-mobile-menu: #1e293b;
+      --bg-footer: #020617;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-light: #64748b;
+      --border-color: #334155;
+      --border-light: #1e293b;
+      --blue-accent: #60a5fa;
+      --blue-light-bg: #1e3a5f;
+      --blue-light-text: #93c5fd;
+      --green-light-bg: #14532d;
+      --green-light-text: #86efac;
+      --badge-bg: #1e3a5f;
+      --badge-text: #93c5fd;
+      --hero-from: #0f172a;
+      --hero-to: #1e293b;
+      --about-bg: #1e293b;
+      --stat-bg: #334155;
+      --testimonial-bg: #1e293b;
+      --contact-bg: #0f172a;
+      --map-border: #334155;
+      --input-bg: #334155;
+      --why-check: #4ade80;
+      --avatar-bg: #1e3a5f;
+      --avatar-text: #93c5fd;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-secondary);
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: #1d4ed8;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.2;
+      transition: color 0.3s;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      transition: color 0.3s;
+    }
+
+    /* Nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .nav-link:hover,
+    .nav-link.active-link {
+      color: var(--blue-accent);
+      font-weight: 600;
+    }
+
+    .nav-cta {
+      background: #1d4ed8;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #1e40af;
+    }
+
+    /* Mobile */
+    .mobile-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-mobile-menu);
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu-inner {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu .nav-link {
+      padding: 4px 0;
+      font-size: 14px;
+      display: block;
+      text-align: left;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .mobile-btns {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* ===== Theme Toggle ===== */
+    .theme-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-icon {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+      line-height: 1;
+    }
+
+    .toggle-btn {
+      width: 44px;
+      height: 24px;
+      background: #d1d5db;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    html.dark .toggle-btn {
+      background: #3b82f6;
+    }
+
+    html.dark .toggle-btn::after {
+      transform: translateX(20px);
+    }
+
+    .sun-icon {
+      display: inline;
+    }
+
+    .moon-icon {
+      display: none;
+    }
+
+    html.dark .sun-icon {
+      display: none;
+    }
+
+    html.dark .moon-icon {
+      display: inline;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+      border-bottom: 1px solid var(--border-color);
+      padding: 48px 0;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 72px 0;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 600px;
+      transition: color 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .hero p {
+        font-size: 17px;
+      }
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      background: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .hero-stats .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: block;
+      transition: color 0.3s;
+    }
+
+    .hero-stats .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    /* ===== COURSES (Standout Section) ===== */
+    .courses-section {
+      padding: 56px 0 64px;
+      background: linear-gradient(170deg, #0f172a 0%, #1e293b 40%, #1e3a5f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .courses-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+
+    .courses-header {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .courses-badge {
+      display: inline-block;
+      background: #fbbf24;
+      color: #78350f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .courses-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .courses-header h2 {
+        font-size: 36px;
+      }
+    }
+
+    .courses-header p {
+      color: #93c5fd;
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .courses-category {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 40px;
+    }
+
+    .category-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .category-icon.cert {
+      background: #2563eb;
+    }
+
+    .category-icon.prog {
+      background: #059669;
+    }
+
+    .category-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .category-sub {
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    /* Course Cards */
+    .course-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cert-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .prog-grid {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 480px) {
+
+      .cert-grid,
+      .prog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cert-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .prog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .course-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .course-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .course-card .card-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-popular {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      color: #78350f;
+    }
+
+    .badge-demand {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .badge-govt {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+    }
+
+    .badge-trending {
+      background: linear-gradient(90deg, #ec4899, #f472b6, #ec4899);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      color: #fff;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    .course-card .card-emoji {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .course-card h4 {
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .course-card .card-desc {
+      color: #93c5fd;
+      font-size: 12px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .course-card .card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card-footer .label {
+      font-size: 10px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .card-footer .dur-val {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-footer .price-val {
+      color: #fbbf24;
+      font-size: 22px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .courses-cta {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 32px 20px;
+    }
+
+    .courses-cta p {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .courses-cta .cta-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta-btn-call {
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .cta-btn-call:hover {
+      background: #15803d;
+    }
+
+    .cta-btn-wa {
+      background: #25d366;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .cta-btn-wa:hover {
+      background: #1da851;
+    }
+
+    /* ===== About ===== */
+    .about-section {
+      background: var(--about-bg);
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 28px;
+      }
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      transition: color 0.3s;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .about-stat {
+      background: var(--stat-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .about-stat .num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue-accent);
+      transition: color 0.3s;
+    }
+
+    .about-stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      transition: border-color 0.3s;
+    }
+
+    /* ===== Why Choose ===== */
+    .why-section {
+      background: var(--bg-body);
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .why-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .why-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.3s;
+    }
+
+    .why-check {
+      color: var(--why-check);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: color 0.3s;
+    }
+
+    .why-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+      transition: color 0.3s;
+    }
+
+    .why-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    /* ===== Testimonials Preview ===== */
+    .testi-section {
+      background: var(--testimonial-bg);
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s;
+    }
+
+    .testi-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .testi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .testi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+
+    .testi-stars {
+      color: #f59e0b;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .testi-text {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+      font-style: italic;
+      transition: color 0.3s;
+    }
+
+    .testi-author {
+      border-top: 1px solid var(--border-light);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.3s;
+    }
+
+    .testi-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.3s;
+    }
+
+    .testi-detail {
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    /* ===== Faculty Preview ===== */
+    .faculty-section {
+      background: var(--bg-body);
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s;
+    }
+
+    .faculty-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .faculty-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .faculty-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .faculty-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .faculty-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    .faculty-card .subj {
+      font-size: 13px;
+      color: var(--blue-accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    .faculty-card .exp {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    /* ===== Contact ===== */
+    .contact-section {
+      background: var(--contact-bg);
+      padding: 56px 0;
+      transition: background 0.3s;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      background: var(--blue-light-bg);
+      color: var(--blue-light-text);
+      transition: all 0.3s;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      transition: color 0.3s;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .contact-value a {
+      color: var(--blue-accent);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover {
+      text-decoration: underline;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 250px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .admission-box {
+      background: var(--blue-light-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+      transition: all 0.3s;
+    }
+
+    .admission-box h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+
+    .admission-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--bg-footer);
+      color: #94a3b8;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 32px;
+      padding: 40px 0;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .footer h4 {
+      color: #f1f5f9;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .footer a,
+    .footer .nav-link {
+      color: #94a3b8;
+      font-size: 13px;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer a:hover,
+    .footer .nav-link:hover {
+      color: #f1f5f9;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* ===== Gallery Page ===== */
+    .gallery-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      cursor: pointer;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: border-color 0.3s;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item .img-label {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      transition: all 0.3s;
+    }
+
+    /* ===== Testimonials Full Page ===== */
+    .testi-full-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .testi-full-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ===== Faculty Full Page ===== */
+    .faculty-full-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 16px;
+      transition: all 0.3s;
+    }
+
+    @media (min-width: 640px) {
+      .faculty-full-card {
+        flex-direction: row;
+      }
+    }
+
+    .faculty-full-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .faculty-full-card img {
+        margin: 0;
+      }
+    }
+
+    .faculty-full-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: color 0.3s;
+    }
+
+    .faculty-full-card .f-subj {
+      font-size: 14px;
+      color: var(--blue-accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    .faculty-full-card .f-exp {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .faculty-full-card .f-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      transition: color 0.3s;
+    }
+
+    /* ===== Lightbox ===== */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .lightbox-overlay img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ===== Back link ===== */
+    .back-link {
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-bottom: 16px;
+      display: inline-block;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--blue-accent);
+    }
+
+    /* ===== Page title sections ===== */
+    .page-title-section {
+      background: var(--bg-alt);
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s;
+    }
+
+    .page-title-section h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .page-title-section h1 {
+        font-size: 30px;
+      }
+    }
+
+    .page-title-section p {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    /* ===== Utility ===== */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-4 {
+      margin-top: 16px;
+    }
+
+    .mt-8 {
+      margin-top: 32px;
+    }
+
+    .btn-sm {
+      display: inline-block;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-sm:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">S</div>
+        <div>
+          <div class="logo-text">Saraswati Computer</div>
+          <div class="logo-sub">Education Center</div>
+        </div>
+      </div>
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav">
+        <span class="nav-link active-link" onclick="navigate('home')">Home</span>
+        <span class="nav-link" onclick="navigate('gallery')">Gallery</span>
+        <span class="nav-link" onclick="navigate('testimonials')">Testimonials</span>
+        <span class="nav-link" onclick="navigate('faculty')">Faculty</span>
+        <div class="theme-toggle-wrap">
+          <span class="theme-icon sun-icon">&#9728;&#65039;</span>
+          <button class="toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+          <span class="theme-icon moon-icon">&#127769;</span>
+        </div>
+        <a href="tel:+919876543210" class="nav-cta">&#9742; 98765-43210</a>
+      </nav>
+      <!-- Mobile Buttons -->
+      <div class="mobile-btns">
+        <div class="theme-toggle-wrap">
+          <span class="theme-icon sun-icon" style="font-size:12px;">&#9728;&#65039;</span>
+          <button class="toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"
+            style="width:38px;height:22px;"></button>
+          <span class="theme-icon moon-icon" style="font-size:12px;">&#127769;</span>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <div class="mobile-menu-inner">
+        <span class="nav-link" onclick="navigate('home'); toggleMenu()">Home</span>
+        <span class="nav-link" onclick="navigate('gallery'); toggleMenu()">Gallery</span>
+        <span class="nav-link" onclick="navigate('testimonials'); toggleMenu()">Testimonials</span>
+        <span class="nav-link" onclick="navigate('faculty'); toggleMenu()">Faculty</span>
+        <a href="tel:+919876543210" class="nav-cta" style="text-align:center;">&#9742; Call: 98765-43210</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HOME PAGE ========== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container" style="max-width:700px;">
+        <div class="hero-badge">&#10024; Trusted Since 2008 &bull; 15+ Years of Excellence</div>
+        <h1>Quality Computer Education for a Brighter Future</h1>
+        <p>Saraswati Computer Education provides practical, job-oriented computer courses with experienced faculty,
+          small batch sizes, and personal attention. Join us and build skills that matter.</p>
+        <div class="hero-btns">
+          <a href="#courses" class="btn-primary"
+            onclick="event.preventDefault(); document.getElementById('courses').scrollIntoView({behavior:'smooth'})">View
+            Courses &#8595;</a>
+          <a href="tel:+919876543210" class="btn-outline">&#9742; Call Now</a>
+        </div>
+        <div class="hero-stats">
+          <div><span class="stat-num">2500+</span><span class="stat-label">Students Trained</span></div>
+          <div><span class="stat-num">15+</span><span class="stat-label">Years Experience</span></div>
+          <div><span class="stat-num">12+</span><span class="stat-label">Courses Offered</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section id="courses" class="courses-section">
+      <div class="container" style="position:relative; z-index:1;">
+        <div class="courses-header">
+          <div class="courses-badge">&#128293; Admissions Open 2025</div>
+          <h2>Our Courses & Fees</h2>
+          <p>Practical, job-oriented courses with certification. Affordable fees with installment options available.</p>
+        </div>
+
+        <!-- Certificate Courses -->
+        <div class="courses-category">
+          <div class="category-label">
+            <div class="category-icon cert">&#127891;</div>
+            <div>
+              <div class="category-title">Certificate Courses</div>
+              <div class="category-sub">Get certified and boost your career</div>
+            </div>
+          </div>
+          <div class="course-grid cert-grid">
+            <div class="course-card">
+              <div class="card-badge badge-popular">POPULAR</div>
+              <div class="card-emoji">&#128200;</div>
+              <h4>Tally + GST</h4>
+              <div class="card-desc">Accounting, GST filing, Tally Prime</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">3 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;4,500</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="card-emoji">&#127912;</div>
+              <h4>CorelDRAW</h4>
+              <div class="card-desc">Graphic design, logo, banner creation</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">2 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;3,000</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="card-emoji">&#128247;</div>
+              <h4>Photoshop</h4>
+              <div class="card-desc">Photo editing, retouching, design</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">2 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;3,500</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="card-emoji">&#128187;</div>
+              <h4>MS Office</h4>
+              <div class="card-desc">Word, Excel, PowerPoint, basic computer</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">3 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;3,000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Programming & Other Courses -->
+        <div class="courses-category">
+          <div class="category-label">
+            <div class="category-icon prog">&#128187;</div>
+            <div>
+              <div class="category-title">Programming & Other Courses</div>
+              <div class="category-sub">Build your coding career from scratch</div>
+            </div>
+          </div>
+          <div class="course-grid prog-grid">
+            <div class="course-card">
+              <div class="card-badge badge-demand">IN DEMAND</div>
+              <h4>Python</h4>
+              <div class="card-desc">Basics to advanced, projects included</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">4 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;6,000</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <h4>.NET (Dotnet)</h4>
+              <div class="card-desc">C#, ASP.NET, MVC framework</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">6 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;8,000</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <h4>Java</h4>
+              <div class="card-desc">Core Java, OOP concepts, projects</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">5 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;7,000</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <h4>C++</h4>
+              <div class="card-desc">Programming fundamentals, data structures</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">4 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;5,000</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="card-badge badge-govt">GOVT JOBS</div>
+              <h4>Data Entry</h4>
+              <div class="card-desc">Typing speed, Excel, data management</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">2 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;2,500</div>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="card-badge badge-trending">TRENDING</div>
+              <h4>Internship Courses</h4>
+              <div class="card-desc">Hands-on projects, real experience, certificate</div>
+              <div class="card-footer">
+                <div>
+                  <div class="label">Duration</div>
+                  <div class="dur-val">3-6 Months</div>
+                </div>
+                <div>
+                  <div class="label">Fee</div>
+                  <div class="price-val">&#8377;5,000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Courses CTA -->
+        <div class="courses-cta">
+          <p>&#128222; Have questions about courses? Talk to us directly!</p>
+          <div class="cta-btns">
+            <a href="tel:+919876543210" class="cta-btn-call">&#9742; Call Now: 98765-43210</a>
+            <a href="https://wa.me/919876543210" class="cta-btn-wa" target="_blank">&#128172; WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="section-label">About Us</div>
+            <div class="section-title">15+ Years of Dedicated Teaching</div>
+            <p class="about-text">
+              Saraswati Computer Education has been a trusted name in computer education since 2008. Located in the
+              heart of Satna, we provide quality offline coaching with small batch sizes and personal attention to every
+              student. Our focus is on practical, job-oriented training that helps students build real-world skills and
+              secure better career opportunities.
+            </p>
+            <div class="about-stats">
+              <div class="about-stat">
+                <div class="num">15+</div>
+                <div class="lbl">Years Experience</div>
+              </div>
+              <div class="about-stat">
+                <div class="num">2500+</div>
+                <div class="lbl">Students Trained</div>
+              </div>
+              <div class="about-stat">
+                <div class="num">12+</div>
+                <div class="lbl">Courses</div>
+              </div>
+              <div class="about-stat">
+                <div class="num">5</div>
+                <div class="lbl">Expert Faculty</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=400&fit=crop&q=75"
+              alt="Classroom" class="about-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+      <div class="container">
+        <div class="text-center" style="margin-bottom:32px;">
+          <div class="section-label">Why Choose Us</div>
+          <div class="section-title">What Makes Us Different</div>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">
+            <span class="why-check">&#10003;</span>
+            <div>
+              <h4>Experienced Teachers</h4>
+              <p>Faculty with 7-12 years of teaching experience</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-check">&#10003;</span>
+            <div>
+              <h4>Regular Tests & Practice</h4>
+              <p>Weekly tests and hands-on lab practice sessions</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-check">&#10003;</span>
+            <div>
+              <h4>Doubt Clearing Sessions</h4>
+              <p>Extra sessions dedicated to clearing all doubts</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-check">&#10003;</span>
+            <div>
+              <h4>Affordable Fees</h4>
+              <p>Quality education at fees that suit every family</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-check">&#10003;</span>
+            <div>
+              <h4>Small Batch Sizes</h4>
+              <p>Maximum 15 students per batch for personal attention</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="why-check">&#10003;</span>
+            <div>
+              <h4>Job-Oriented Training</h4>
+              <p>Practical skills that help you get placed faster</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Preview -->
+    <section class="testi-section">
+      <div class="container">
+        <div class="text-center" style="margin-bottom:32px;">
+          <div class="section-label">Testimonials</div>
+          <div class="section-title">What Students & Parents Say</div>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"I completed the Tally+GST course and got a job in a CA firm within 2 weeks. The
+              practical approach of teaching was very helpful. Highly recommended!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#dbeafe;color:#1e40af;">RK</div>
+              <div>
+                <div class="testi-name">Rahul Kumar</div>
+                <div class="testi-detail">Tally+GST | Batch 2023</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"My son learned Python here and now he is doing freelancing. The fees are very
+              affordable compared to city institutes. Best coaching in Satna!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#dcfce7;color:#166534;">SD</div>
+              <div>
+                <div class="testi-name">Sunita Devi</div>
+                <div class="testi-detail">Parent of Amit (Python) | 2023</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p class="testi-text">"MS Office course was perfect for my government exam preparation. I learned typing,
+              Excel, and everything I needed. Very convenient batch timings."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#f3e8ff;color:#7e22ce;">PP</div>
+              <div>
+                <div class="testi-name">Priya Patel</div>
+                <div class="testi-detail">MS Office | Batch 2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-8">
+          <button class="btn-sm" onclick="navigate('testimonials')">Read More Testimonials &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty Preview -->
+    <section class="faculty-section">
+      <div class="container">
+        <div class="text-center" style="margin-bottom:32px;">
+          <div class="section-label">Our Faculty</div>
+          <div class="section-title">Meet Our Expert Teachers</div>
+        </div>
+        <div class="faculty-grid">
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&q=75"
+              alt="Rajesh Kumar" loading="lazy">
+            <h4>Rajesh Kumar</h4>
+            <div class="subj">Tally, Accounting & GST</div>
+            <div class="exp">12 years experience</div>
+          </div>
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&q=75"
+              alt="Anita Verma" loading="lazy">
+            <h4>Anita Verma</h4>
+            <div class="subj">Python, Java & C++</div>
+            <div class="exp">8 years experience</div>
+          </div>
+          <div class="faculty-card">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=75"
+              alt="Vikram Singh" loading="lazy">
+            <h4>Vikram Singh</h4>
+            <div class="subj">CorelDRAW & Photoshop</div>
+            <div class="exp">10 years experience</div>
+          </div>
+        </div>
+        <div class="text-center mt-8">
+          <button class="btn-sm" onclick="navigate('faculty')">View All Faculty &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="text-center" style="margin-bottom:32px;">
+          <div class="section-label">Contact Us</div>
+          <div class="section-title">Visit Our Institute</div>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-item">
+              <div class="contact-icon">&#128205;</div>
+              <div>
+                <div class="contact-label">Address</div>
+                <div class="contact-value">Near Bus Stand, Main Market Road, Satna, MP - 485001</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">&#128222;</div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value"><a href="tel:+919876543210">98765-43210</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">&#128172;</div>
+              <div>
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-value"><a href="https://wa.me/919876543210" target="_blank">98765-43210</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">&#128336;</div>
+              <div>
+                <div class="contact-label">Timings</div>
+                <div class="contact-value">Mon - Sat: 8:00 AM - 8:00 PM</div>
+              </div>
+            </div>
+            <div class="admission-box">
+              <h4>&#127891; Admissions Open!</h4>
+              <p>New batches starting soon. Limited seats available. Contact us for enrollment details and fee
+                structure.</p>
+              <a href="tel:+919876543210" class="btn-primary"
+                style="display:inline-block; text-decoration:none;">&#9742; Call for Admission</a>
+            </div>
+          </div>
+          <div>
+            <div class="map-frame">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.456!2d80.832!3d24.577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDM0JzM3LjIiTiA4MMKwNDknNTUuMiJF!5e0!3m2!1sen!2sin!4v1"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== GALLERY PAGE ========== -->
+  <div id="page-gallery" class="page">
+    <section class="page-title-section">
+      <div class="container">
+        <button class="back-link" onclick="navigate('home')">&larr; Back to Home</button>
+        <h1>Our Gallery</h1>
+        <p>A glimpse of our classrooms, students, and teaching sessions</p>
+      </div>
+    </section>
+    <section style="padding:40px 0; background:var(--bg-body); transition:background 0.3s;">
+      <div class="container">
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=300&fit=crop&q=75"
+              alt="Classroom session" loading="lazy">
+            <div class="img-label">Classroom Teaching</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=300&fit=crop&q=75"
+              alt="Students studying" loading="lazy">
+            <div class="img-label">Students in Lab</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop&q=75"
+              alt="Computer lab" loading="lazy">
+            <div class="img-label">Computer Lab</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop&q=75"
+              alt="Group study" loading="lazy">
+            <div class="img-label">Group Study Session</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&h=300&fit=crop&q=75"
+              alt="Classroom" loading="lazy">
+            <div class="img-label">Classroom View</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&h=300&fit=crop&q=75"
+              alt="Student at computer" loading="lazy">
+            <div class="img-label">Practical Session</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&h=300&fit=crop&q=75"
+              alt="Students" loading="lazy">
+            <div class="img-label">Students Group</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&h=300&fit=crop&q=75"
+              alt="Books and study" loading="lazy">
+            <div class="img-label">Study Material</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=300&fit=crop&q=75"
+              alt="Teaching session" loading="lazy">
+            <div class="img-label">Interactive Session</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== TESTIMONIALS PAGE ========== -->
+  <div id="page-testimonials" class="page">
+    <section class="page-title-section">
+      <div class="container">
+        <button class="back-link" onclick="navigate('home')">&larr; Back to Home</button>
+        <h1>Student & Parent Testimonials</h1>
+        <p>Hear from our students and their parents about their learning experience</p>
+      </div>
+    </section>
+    <section style="padding:40px 0; background:var(--bg-body); transition:background 0.3s;">
+      <div class="container" style="max-width:900px;">
+        <div class="testi-full-grid">
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"I completed the Tally+GST course and got a job in a CA firm within 2 weeks. Rajesh
+              sir's practical teaching method with real voucher entries and GST filing was extremely helpful. The best
+              decision I made for my career."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#dbeafe;color:#1e40af;">RK</div>
+              <div>
+                <div class="testi-name">Rahul Kumar</div>
+                <div class="testi-detail">Tally+GST Course | Batch 2023</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"My son learned Python from this institute and now he is doing freelancing and earning
+              well. The fees are very affordable compared to other institutes. I would recommend this institute to all
+              parents."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#dcfce7;color:#166534;">SD</div>
+              <div>
+                <div class="testi-name">Sunita Devi</div>
+                <div class="testi-detail">Parent of Amit (Python Course) | 2023</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p class="testi-text">"The MS Office course was very helpful for my government exam preparation. I learned
+              everything from typing to Excel. The fee was also very reasonable. The batch timings were flexible which
+              was very convenient for me."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#f3e8ff;color:#7e22ce;">PP</div>
+              <div>
+                <div class="testi-name">Priya Patel</div>
+                <div class="testi-detail">MS Office Course | Batch 2024</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"I learned CorelDRAW and Photoshop from this institute. Vikram sir is an excellent
+              teacher who taught us real-world design projects. Now I work as a freelance designer and earn good income.
+              This institute changed my career path completely."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#ffedd5;color:#c2410c;">DK</div>
+              <div>
+                <div class="testi-name">Deepak Kumar</div>
+                <div class="testi-detail">CorelDRAW + Photoshop | Batch 2022</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"I did the Java programming course along with internship. The project-based learning
+              approach was very effective. I built 3 projects during the course which helped me in campus placement."
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#fce7f3;color:#be185d;">AS</div>
+              <div>
+                <div class="testi-name">Anjali Singh</div>
+                <div class="testi-detail">Java + Internship Course | Batch 2023</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testi-text">"My daughter completed the Data Entry course and she got selected in a private company
+              within one month. The typing speed practice and Excel training were very useful. Thank you Saraswati
+              Computer Education!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#ccfbf1;color:#0f766e;">MG</div>
+              <div>
+                <div class="testi-name">Mahesh Gupta</div>
+                <div class="testi-detail">Parent of Neha (Data Entry) | 2024</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p class="testi-text">"I completed C++ and .NET courses. The structured curriculum and regular tests helped
+              me build a strong programming foundation. Anita ma'am is very knowledgeable and makes complex topics
+              simple."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:#e0e7ff;color:#4338ca;">VT</div>
+              <div>
+                <div class="testi-name">Vikas Tiwari</div>
+                <div class="testi-detail">C++ and .NET Courses | Batch 2023</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== FACULTY PAGE ========== -->
+  <div id="page-faculty" class="page">
+    <section class="page-title-section">
+      <div class="container">
+        <button class="back-link" onclick="navigate('home')">&larr; Back to Home</button>
+        <h1>Our Faculty</h1>
+        <p>Meet our experienced and dedicated teaching team</p>
+      </div>
+    </section>
+    <section style="padding:40px 0; background:var(--bg-body); transition:background 0.3s;">
+      <div class="container" style="max-width:900px;">
+        <div class="faculty-full-card">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&q=75"
+            alt="Rajesh Kumar" loading="lazy">
+          <div>
+            <h3>Rajesh Kumar</h3>
+            <div class="f-subj">Tally, Accounting & GST</div>
+            <div class="f-exp">12 years of teaching experience</div>
+            <p class="f-desc">Rajesh sir holds an M.Com degree and is a certified Tally professional. He has trained
+              over 800 students in Tally and accounting. His practical teaching method includes real GST filing
+              exercises, voucher entries, and balance sheet preparation. Many of his students are now working in reputed
+              CA firms.</p>
+          </div>
+        </div>
+        <div class="faculty-full-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&q=75"
+            alt="Anita Verma" loading="lazy">
+          <div>
+            <h3>Anita Verma</h3>
+            <div class="f-subj">Python, Java & C++ Programming</div>
+            <div class="f-exp">8 years of teaching experience</div>
+            <p class="f-desc">Anita ma'am is an MCA graduate with deep expertise in programming languages. She
+              specializes in teaching Python, Java, and C++ with a project-based approach. Her students regularly build
+              real-world projects including inventory management systems, calculators, and web applications.</p>
+          </div>
+        </div>
+        <div class="faculty-full-card">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=75"
+            alt="Vikram Singh" loading="lazy">
+          <div>
+            <h3>Vikram Singh</h3>
+            <div class="f-subj">CorelDRAW, Photoshop & Graphic Design</div>
+            <div class="f-exp">10 years of teaching experience</div>
+            <p class="f-desc">Vikram sir is a professional graphic designer turned educator. With a diploma in
+              multimedia and 10 years of industry experience, he teaches CorelDRAW and Photoshop with real-world design
+              projects. His students learn logo design, banner creation, photo editing, and print-ready file
+              preparation.</p>
+          </div>
+        </div>
+        <div class="faculty-full-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=75"
+            alt="Suresh Pandey" loading="lazy">
+          <div>
+            <h3>Suresh Pandey</h3>
+            <div class="f-subj">MS Office, Data Entry & Basic Computer</div>
+            <div class="f-exp">9 years of teaching experience</div>
+            <p class="f-desc">Suresh sir specializes in foundational computer skills. He teaches MS Word, Excel,
+              PowerPoint, and typing with a focus on speed and accuracy. His data entry training program has helped many
+              students secure government and private sector jobs. He conducts special typing practice sessions to
+              achieve 35+ WPM speed.</p>
+          </div>
+        </div>
+        <div class="faculty-full-card">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&q=75"
+            alt="Meena Joshi" loading="lazy">
+          <div>
+            <h3>Meena Joshi</h3>
+            <div class="f-subj">.NET Framework & Web Development</div>
+            <div class="f-exp">7 years of teaching experience</div>
+            <p class="f-desc">Meena ma'am is an MCA graduate specialized in .NET technologies. She teaches C#, ASP.NET,
+              and MVC framework with hands-on project development. Her internship program includes building complete web
+              applications from scratch. She also mentors students for IT company interviews.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <div class="logo-icon" style="width:32px;height:32px;font-size:14px;">S</div>
+            <div style="font-weight:700; color:#f1f5f9; font-size:13px;">Saraswati Computer Education</div>
+          </div>
+          <p style="font-size:12px; color:#64748b; line-height:1.6;">Quality computer education since 2008. Building
+            skills, building futures.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <span class="nav-link" onclick="navigate('home')" style="color:#94a3b8;">Home</span>
+          <span class="nav-link" onclick="navigate('gallery')" style="color:#94a3b8;">Gallery</span>
+          <span class="nav-link" onclick="navigate('testimonials')" style="color:#94a3b8;">Testimonials</span>
+          <span class="nav-link" onclick="navigate('faculty')" style="color:#94a3b8;">Faculty</span>
+        </div>
+        <div>
+          <h4>Popular Courses</h4>
+          <div style="font-size:13px; margin-bottom:8px;">Tally + GST</div>
+          <div style="font-size:13px; margin-bottom:8px;">Python Programming</div>
+          <div style="font-size:13px; margin-bottom:8px;">MS Office</div>
+          <div style="font-size:13px; margin-bottom:8px;">CorelDRAW & Photoshop</div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div style="font-size:13px; margin-bottom:8px;">Near Bus Stand, Main Market Road</div>
+          <div style="font-size:13px; margin-bottom:8px;">Satna, MP - 485001</div>
+          <a href="tel:+919876543210">&#9742; 98765-43210</a>
+          <a href="https://wa.me/919876543210">WhatsApp: 98765-43210</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2024 Saraswati Computer Education. All rights reserved.</div>
+        <div>Mon-Sat: 8:00 AM - 8:00 PM</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox-overlay" style="display:none;" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="Gallery Image">
+  </div>
+
+  <script>
+    // ===== THEME TOGGLE =====
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    // Load saved theme on page load
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+
+    // ===== PAGE NAVIGATION =====
+    function navigate(page) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+      // Show target page
+      var target = document.getElementById('page-' + page);
+      if (target) target.classList.add('active');
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        link.classList.remove('active-link');
+        var linkText = link.textContent.trim().toLowerCase();
+        if (linkText === page) link.classList.add('active-link');
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // ===== MOBILE MENU =====
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // ===== LIGHTBOX =====
+    function openLightbox(el) {
+      var img = el.querySelector('img');
+      if (img) {
+        var src = img.src.replace('w=400&h=300', 'w=1000&h=700');
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox-img').alt = img.alt;
+        document.getElementById('lightbox').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+
+</html>
