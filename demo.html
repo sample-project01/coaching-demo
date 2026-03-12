@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidya Classes - Offline Coaching</title>
+    <meta name="description"
+        content="Premium Offline Coaching for School Students. Dedicated to quality education and student success.">
+    <style>
+        /* CSS reset and base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* Variables */
+        :root {
+            --primary: #8e1515;
+            /* Deep Red / Maroon */
+            --primary-hover: #b01c1c;
+            --bg-light: #f9f9f9;
+            --text-dark: #222222;
+            --text-muted: #666666;
+            --border: #e0e0e0;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header & Nav */
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding: 1rem 0;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .phone-badge {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Page wrapper */
+        .page {
+            display: none;
+            padding: 3rem 0;
+            min-height: 60vh;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero - Modern & Mesh Gradient */
+        .hero {
+            position: relative;
+            padding: 8rem 1rem 6rem;
+            background: #8e1515;
+            /* Fallback */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 85vh;
+        }
+
+        /* Complex Animated Mesh Gradient Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #590a0a;
+            background-image:
+                radial-gradient(circle at 10% 20%, #b01c1c 0%, transparent 50%),
+                radial-gradient(circle at 90% 10%, #ff4d4d 0%, transparent 40%),
+                radial-gradient(circle at 80% 90%, #8e1515 0%, transparent 60%),
+                radial-gradient(circle at 20% 80%, #d32f2f 0%, transparent 50%);
+            z-index: 0;
+            /* smooth abstract background */
+        }
+
+        .hero-shape-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(255, 100, 100, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        .hero-shape-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(255, 70, 70, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 100%;
+            /* Glassmorphism card */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 4rem 2rem;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            letter-spacing: -1.5px;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .hero .btn {
+            background: #ffffff;
+            color: var(--primary);
+            font-size: 1.15rem;
+            padding: 1.1rem 3.5rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: #fdfdfd;
+        }
+
+        /* Sections */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .section-title span {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title span::after {
+            content: "";
+            position: absolute;
+            left: 25%;
+            bottom: -10px;
+            width: 50%;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        /* Courses Cards - Eye Catching */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .course-card-header {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .course-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+
+        .course-grade {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            display: block;
+        }
+
+        .course-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .course-detail {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .course-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .course-price span {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Grid Framework */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        /* Cards */
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--bg-light);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 1.5rem 2rem;
+            border-left: 4px solid var(--primary);
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            margin-top: 1rem;
+            font-weight: 600;
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        /* Faculty List Preview */
+        .faculty-list-item {
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: white;
+        }
+
+        .faculty-list-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #eee;
+        }
+
+        .faculty-list-item h4 {
+            margin: 0 0 0.25rem 0;
+            color: var(--primary);
+        }
+
+        .faculty-list-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: #e0e0e0;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Contact Details */
+        .contact-box {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .contact-box h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 1.5rem;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        footer h3 {
+            color: white;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        footer p {
+            color: #cccccc;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 0.75rem;
+        }
+
+        footer a {
+            color: #cccccc;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: none;
+            margin-left: 5px;
+            transition: margin 0.2s;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 1.5rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Utils */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .p-4 {
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .courses-table th,
+            .courses-table td {
+                padding: 1rem 0.5rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">Vidya Classes</div>
+            <ul class="nav-links">
+                <li><a onclick="navigate('home')" class="active" id="nav-home">Home</a></li>
+                <li><a onclick="navigate('gallery')" id="nav-gallery">Gallery</a></li>
+                <li><a onclick="navigate('testimonials')" id="nav-testimonials">Testimonials</a></li>
+                <li><a onclick="navigate('faculty')" id="nav-faculty">Faculty</a></li>
+                <li><a onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+            </ul>
+            <div class="phone-badge">Call: +91 98765 43210</div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active" style="padding-top: 0;">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-shape-1"></div>
+            <div class="hero-shape-2"></div>
+            <div class="container" style="position: relative; z-index: 10;">
+                <div class="hero-content">
+                    <div class="tagline">Premium Offline Coaching</div>
+                    <h1>Empowering Minds For A <br>Brighter Future</h1>
+                    <p>Experience quality education with highly experienced faculty, interactive learning, and strictly
+                        small batch sizes in a distraction-free environment.</p>
+                    <button class="btn"
+                        onclick="document.getElementById('courses-section').scrollIntoView({behavior: 'smooth'})">Explore
+                        Our Courses &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome (About) -->
+        <section class="container" style="padding: 4.5rem 1.5rem 2rem;">
+            <h2 class="section-title"><span>Welcome to Vidya Classes</span></h2>
+            <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; color: var(--text-muted);">We are a dedicated offline coaching institute
+                    committed to providing the highest quality education for primary to senior secondary students. With
+                    strictly small batch sizes and highly experienced local educators, we ensure every student receives
+                    the personal attention they need to excel in their academics and board preparations.</p>
+            </div>
+        </section>
+
+        <!-- Courses -->
+        <section id="courses-section" style="background: var(--bg-light); padding: 4.5rem 0; margin-bottom: 2rem;">
+            <div class="container">
+                <h2 class="section-title"><span>Our Courses</span></h2>
+                <div class="courses-grid">
+                    <!-- Course 1 -->
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <h4>Class 6–8 Foundation</h4>
+                            <span class="course-grade">Class 6 to 8</span>
+                        </div>
+                        <div class="course-card-body">
+                            <div class="course-detail">⏱️ 1 Academic Year</div>
+                            <div class="course-price">₹ 1,200 <span>/ month</span></div>
+                        </div>
+                    </div>
+                    <!-- Course 2 -->
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <h4>Class 9 Math & Science</h4>
+                            <span class="course-grade">Class 9</span>
+                        </div>
+                        <div class="course-card-body">
+                            <div class="course-detail">⏱️ 1 Academic Year</div>
+                            <div class="course-price">₹ 1,500 <span>/ month</span></div>
+                        </div>
+                    </div>
+                    <!-- Course 3 -->
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <h4>Class 10 Board Prep</h4>
+                            <span class="course-grade">Class 10</span>
+                        </div>
+                        <div class="course-card-body">
+                            <div class="course-detail">⏱️ 1 Academic Year</div>
+                            <div class="course-price">₹ 1,800 <span>/ month</span></div>
+                        </div>
+                    </div>
+                    <!-- Course 4 -->
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <h4>Class 11–12 PCM</h4>
+                            <span class="course-grade">Class 11 & 12</span>
+                        </div>
+                        <div class="course-card-body">
+                            <div class="course-detail">⏱️ 2 Years</div>
+                            <div class="course-price">₹ 2,500 <span>/ month</span></div>
+                        </div>
+                    </div>
+                    <!-- Course 5 -->
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <h4>Competitive Foundation</h4>
+                            <span class="course-grade">Class 8 to 10</span>
+                        </div>
+                        <div class="course-card-body">
+                            <div class="course-detail">⏱️ 1 to 3 Years</div>
+                            <div class="course-price">₹ 2,000 <span>/ month</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" style="margin-top: 3rem;">
+                    <button class="btn btn-outline" onclick="navigate('contact')"
+                        style="padding: 0.8rem 2rem; border-width: 2px;">Enquire for Admissions</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="container" style="padding: 2.5rem 1.5rem 4.5rem;">
+            <h2 class="section-title"><span>Why Choose Us?</span></h2>
+            <div class="grid mt-4">
+                <div class="card">
+                    <h3 style="font-size: 1.4rem;">Personal Attention</h3>
+                    <p>Small batch sizes allow our teachers to easily identify individual student needs and foster a
+                        highly interactive learning environment.</p>
+                </div>
+                <div class="card">
+                    <h3 style="font-size: 1.4rem;">Regular Tests</h3>
+                    <p>Frequent weekly and monthly paper-based assessments to rigorously track student performance and
+                        accustom them to board exam patterns.</p>
+                </div>
+                <div class="card">
+                    <h3 style="font-size: 1.4rem;">Doubt Sessions</h3>
+                    <p>Dedicated extra classes focusing entirely on student queries, so no fundamental concept is left
+                        unclarified before the next topic.</p>
+                </div>
+                <div class="card">
+                    <h3 style="font-size: 1.4rem;">Affordable Fees</h3>
+                    <p>High-quality education made accessible. We believe excellence shouldn't come with breaking the
+                        bank for parents in our community.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Previews -->
+        <section class="container" style="padding: 4.5rem 1.5rem">
+            <div class="grid grid-2">
+                <!-- Testimonials Preview -->
+                <div>
+                    <h3
+                        style="border-bottom: 2px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; color: var(--text-dark);">
+                        Student Feedback</h3>
+                    <div class="testimonial-card">
+                        "The teachers here explain concepts very clearly. My math score improved significantly after
+                        moving to the board prep batch."
+                        <div class="testimonial-author">- Rahul S., Class 10</div>
+                    </div>
+                    <div class="testimonial-card">
+                        "Small batches mean I can ask questions anytime. The regular testing really reduced my exam
+                        fear."
+                        <div class="testimonial-author">- Neha M., Class 12</div>
+                    </div>
+                    <button class="btn btn-outline mt-4" onclick="navigate('testimonials')">Read More Reviews</button>
+                </div>
+                <!-- Faculty Preview -->
+                <div>
+                    <h3
+                        style="border-bottom: 2px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; color: var(--text-dark);">
+                        Our Core Faculty</h3>
+                    <div class="faculty-list-item">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%23eee'/><text x='15' y='35' fill='%23aaa' font-size='12'>Photo</text></svg>"
+                            alt="Teacher">
+                        <div>
+                            <h4>Dr. R.K. Sharma</h4>
+                            <p><strong>Mathematics</strong> • 15+ years exp.</p>
+                        </div>
+                    </div>
+                    <div class="faculty-list-item">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%23eee'/><text x='15' y='35' fill='%23aaa' font-size='12'>Photo</text></svg>"
+                            alt="Teacher">
+                        <div>
+                            <h4>Ms. Anjali Verma</h4>
+                            <p><strong>Physics & Chem</strong> • 8+ years exp.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline mt-4" onclick="navigate('faculty')">Meet All Faculty</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="page-gallery" class="page container">
+        <h2 class="section-title"><span>Photo Gallery</span></h2>
+        <p class="text-center mb-2" style="color: var(--text-muted);">A glimpse into our focused offline classrooms and
+            coaching environment.</p>
+        <div class="gallery-grid mt-4">
+            <div class="gallery-item">Classroom View (Interactive Session)</div>
+            <div class="gallery-item">Classroom View (Board Prep)</div>
+            <div class="gallery-item">Special Doubt Session Room</div>
+            <div class="gallery-item">Study Library Area</div>
+            <div class="gallery-item">Sunday Mock Test Setup</div>
+            <div class="gallery-item">Annual Felicitation Ceremony</div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS PAGE -->
+    <div id="page-testimonials" class="page container">
+        <h2 class="section-title"><span>What Parents & Students Say</span></h2>
+        <div class="grid mt-4">
+            <div class="testimonial-card">
+                "Finding a highly focused offline coaching center was a priority for us. Vidya Classes completely met
+                our expectations. The personal attention my son receives is wonderful, without any digital
+                distractions."
+                <div class="testimonial-author">- Mr. Rakesh Gupta (Parent)</div>
+            </div>
+            <div class="testimonial-card">
+                "The teachers here explain concepts extremely clearly from the ground up. My math score improved from
+                65% to 92% after joining the Class 10 Board preparation batch last year."
+                <div class="testimonial-author">- Rahul S., Class 10</div>
+            </div>
+            <div class="testimonial-card">
+                "Small batches mean I can directly walk to the teacher to ask questions anytime. The weekly physical
+                tests kept me highly disciplined. Highly recommended for PCM."
+                <div class="testimonial-author">- Neha M., Class 12</div>
+            </div>
+            <div class="testimonial-card">
+                "The foundation course right from Class 8 has built my confidence immensely. Science is no longer a
+                subject I dread. A big thank you to all the faculty members."
+                <div class="testimonial-author">- Amit K., Class 8</div>
+            </div>
+            <div class="testimonial-card">
+                "Very affordable fees given the high quality of teachers. The study material provided is perfectly
+                aligned with the latest CBSE/State board syllabus."
+                <div class="testimonial-author">- Mrs. Sunita Sharma (Parent)</div>
+            </div>
+            <div class="testimonial-card">
+                "Doubt clearings on Sundays are a game changer. I never feel left behind even if I miss a point during
+                the regular weekday classes."
+                <div class="testimonial-author">- Vikas Tiwari, Class 11</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FACULTY PAGE -->
+    <div id="page-faculty" class="page container">
+        <h2 class="section-title"><span>Our Experienced Faculty</span></h2>
+        <div class="grid mt-4">
+            <div class="card p-4">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23eee'/><text x='30' y='55' fill='%23aaa'>Photo</text></svg>"
+                    alt="Dr. Sharma">
+                <h3>Dr. R.K. Sharma</h3>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 1rem;">Mathematics</p>
+                <p>15+ years of teaching experience. Specializes in making complex mathematical equations easy for both
+                    board examinations and competitive entrance tests.</p>
+            </div>
+            <div class="card p-4">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23eee'/><text x='30' y='55' fill='%23aaa'>Photo</text></svg>"
+                    alt="Ms. Verma">
+                <h3>Ms. Anjali Verma</h3>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 1rem;">Physics & Chemistry</p>
+                <p>8+ years of experience. Creates a highly interactive classroom environment by bringing textbook
+                    physics and chemistry concepts into practical, relatable examples.</p>
+            </div>
+            <div class="card p-4">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23eee'/><text x='30' y='55' fill='%23aaa'>Photo</text></svg>"
+                    alt="Mr. Singh">
+                <h3>Mr. Vikram Singh</h3>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 1rem;">Biology & Foundation</p>
+                <p>5+ years of experience. Passionate about building a robust foundational understanding of science and
+                    biology for junior classes (Grade 6-10).</p>
+            </div>
+            <div class="card p-4">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23eee'/><text x='30' y='55' fill='%23aaa'>Photo</text></svg>"
+                    alt="Mrs. Das">
+                <h3>Mrs. Priyanka Das</h3>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 1rem;">English & Humanities</p>
+                <p>10+ years of experience. Expert in improving English grammar, literature, and providing comprehensive
+                    notes for board students.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page container">
+        <h2 class="section-title"><span>Contact Us</span></h2>
+        <div class="grid grid-2 mt-4">
+            <div class="contact-box">
+                <h3>Admissions & Inquiries</h3>
+                <div class="contact-item">
+                    <strong>📍 Address</strong>
+                    123, Selection Complex, Civil Lines,<br>Main Market Road, Near Metro Pillar 50,<br>Tier-3 City,
+                    State 123456
+                </div>
+                <div class="contact-item">
+                    <strong>📞 Phone & WhatsApp</strong>
+                    +91 98765 43210 (Admissions)<br>
+                    +91 98765 43211 (Office)
+                </div>
+                <div class="contact-item">
+                    <strong>🕒 Coaching Timings</strong>
+                    Mon - Sat: 3:00 PM to 8:00 PM<br>
+                    Sunday: 9:00 AM to 1:00 PM (Doubt Sessions/Tests)
+                </div>
+                <div class="contact-item">
+                    <strong>✉️ Email</strong>
+                    contact@vidyaclassesdemo.com
+                </div>
+            </div>
+            <div>
+                <!-- Mock Map -->
+                <div
+                    style="background: #e0e0e0; height: 100%; min-height: 400px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #ccc; flex-direction: column;">
+                    <iframe style="width:full;"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.456!2d80.832!3d24.577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDM0JzM3LjIiTiA4MMKwNDknNTUuMiJF!5e0!3m2!1sen!2sin!4v1"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3 style="display: flex; align-items: center; gap: 0.5rem; border: none; padding: 0;">Vidya Classes
+                </h3>
+                <p style="margin-top: 1rem; line-height: 1.6;">Empowering minds with quality offline education.
+                    Dedicated to student success through personal attention and rigorous practice.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a onclick="navigate('home')">Home</a></li>
+                    <li><a onclick="navigate('gallery')">Gallery</a></li>
+                    <li><a onclick="navigate('testimonials')">Testimonials</a></li>
+                    <li><a onclick="navigate('faculty')">Faculty</a></li>
+                    <li><a onclick="navigate('contact')">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li>📞 +91 98765 43210</li>
+                    <li>📍 Civil Lines, Main Market</li>
+                    <li>🕒 Mon-Sat: 3 PM - 8 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Vidya Classes. All Rights Reserved. Created for demo purposes.
+        </div>
+    </footer>
+
+    <!-- LIGHTWEIGHT VANILLA JS FOR ROUTING -->
+    <script>
+        function navigate(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+
+            // Show target page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update nav active state
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(l => l.classList.remove('active'));
+
+            // Handle multiple links to the same page (e.g., header and footer)
+            const navLink = document.getElementById('nav-' + pageId);
+            if (navLink) navLink.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
